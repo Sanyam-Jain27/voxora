@@ -2,7 +2,7 @@ import bcrypt from "bcryptjs";
 import { Router } from "express";
 import jwt from "jsonwebtoken";
 import { z } from "zod";
-import { pool } from "../../../packages/db/src/pool";
+import { pool } from "../../../../packages/db/src/pool";
 import { AuthRequest, requireAuth } from "../middleware/auth.middleware";
 import { slidingWindowLimiter } from "../middleware/rateLimit.middleware";
 
