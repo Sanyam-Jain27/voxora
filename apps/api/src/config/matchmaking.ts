@@ -1,0 +1,15 @@
+export const matchmaking = {
+  baseWindow: 150,
+  holdSec: 15,
+  stepSec: 5,
+  stepElo: 50,
+  maxWindow: 800,
+  eloAppliesToCasual: true,
+  gdTarget: 4,
+  gdMinPlayers: 3,
+  gdFillAfterSec: 20,
+  staleSec: 20,
+  timeoutSec: 120,
+  sweepMs: 2000,
+  resultTtlSec: 300,
+};
