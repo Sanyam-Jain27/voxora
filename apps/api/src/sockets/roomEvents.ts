@@ -201,14 +201,10 @@ export function registerRoomEvents(io: Server, socket: Socket): void {
     }
   });
 
-  // ---- transcript-chunk: one spoken sentence, saved in Redis ----
+  // ---- transcript-chunk: one spoken sentence, saved in Redis & broadcast for live captions ----
   on(socket, 'transcript-chunk', 'transcript', chunkSchema, async (d, reply) => {
     if (!socket.rooms.has(roomName(d.roomId))) {
       reply({ ok: false, error: 'not_in_room' });
-      return;
-    }
-    if (!d.isFinal) {
-      reply({ ok: true, stored: false });
       return;
     }
     const segment = {
@@ -216,8 +212,13 @@ export function registerRoomEvents(io: Server, socket: Socket): void {
       displayName: user.displayName,
       text: d.text,
       timestamp: toIso(d.timestamp),
-      isFinal: true,
+      isFinal: d.isFinal,
     };
+    socket.to(roomName(d.roomId)).emit('transcript-chunk', { roomId: d.roomId, ...segment });
+    if (!d.isFinal) {
+      reply({ ok: true, stored: false });
+      return;
+    }
     const key = transcriptKey(d.roomId);
     await redis
       .multi()

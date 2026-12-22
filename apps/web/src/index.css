@@ -1,0 +1,104 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Warm, human-crafted editorial neutrals (stone-tinted charcoal) */
+  --color-zinc-50: #f6f4f0;
+  --color-zinc-100: #ece9e3;
+  --color-zinc-200: #d8d3cb;
+  --color-zinc-300: #b8b1a7;
+  --color-zinc-400: #91897e;
+  --color-zinc-500: #6f685f;
+  --color-zinc-600: #514b44;
+  --color-zinc-700: #38342f;
+  --color-zinc-800: #252320;
+  --color-zinc-900: #1b1a17;
+  --color-zinc-950: #121210;
+
+  /* Refined muted sage-teal (replaces harsh neon emerald) */
+  --color-emerald-50: #eff7f3;
+  --color-emerald-100: #d8ede3;
+  --color-emerald-200: #b4dcc9;
+  --color-emerald-300: #87c4aa;
+  --color-emerald-400: #5eaa8c;
+  --color-emerald-500: #3f8f72;
+  --color-emerald-600: #2f735b;
+  --color-emerald-950: #182a23;
+
+  /* Calm slate-blue (replaces bright neon cyan) */
+  --color-cyan-100: #dce9f5;
+  --color-cyan-200: #bbd5ec;
+  --color-cyan-300: #8fb8dc;
+  --color-cyan-400: #6899c7;
+  --color-cyan-500: #4c7dad;
+
+  /* Muted dusk-indigo (replaces electric purple-indigo) */
+  --color-indigo-100: #e2e4f0;
+  --color-indigo-200: #c5c9e0;
+  --color-indigo-300: #9fa6c9;
+  --color-indigo-400: #7c84ad;
+  --color-indigo-500: #5e6691;
+
+  /* Warm sand-amber */
+  --color-amber-100: #f7ead1;
+  --color-amber-200: #edd4a2;
+  --color-amber-300: #dfb76f;
+  --color-amber-400: #cc9b4b;
+  --color-amber-500: #b58235;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    background-color: #121210;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #121210;
+    color: #ece9e3;
+    min-height: 100vh;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle custom scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(236, 233, 227, 0.12);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(236, 233, 227, 0.22);
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.78);
+    opacity: 0.55;
+  }
+  70% {
+    transform: scale(1.32);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.32);
+    opacity: 0;
+  }
+}
+
+.animate-pulse-ring {
+  animation: pulse-ring 2.4s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+}

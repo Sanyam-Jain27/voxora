@@ -1,13 +1,15 @@
+name: voxora-copy
+
 services:
   postgres:
     image: postgres:16-alpine
-    container_name: voxora_db
+    container_name: voxora_copy_db
     environment:
       POSTGRES_USER: voxora
       POSTGRES_PASSWORD: voxora_pass
       POSTGRES_DB: voxora_db
     ports:
-      - "5432:5432"
+      - "5433:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data
     healthcheck:
@@ -18,9 +20,9 @@ services:
 
   redis:
     image: redis:7-alpine
-    container_name: voxora_redis
+    container_name: voxora_copy_redis
     ports:
-      - "6380:6379"
+      - "6381:6379"
     healthcheck:
       test: ["CMD", "redis-cli", "ping"]
       interval: 5s
@@ -29,24 +31,24 @@ services:
 
   seaweedfs:
     image: chrislusf/seaweedfs:latest
-    container_name: voxora_s3
+    container_name: voxora_copy_s3
     command: "server -dir=/data -s3 -s3.config=/etc/seaweedfs/s3.json -volume.max=100 -master.volumeSizeLimitMB=100"
     ports:
-      - "8333:8333"
+      - "8334:8333"
     volumes:
       - s3data:/data
       - ./docker/seaweedfs/s3.json:/etc/seaweedfs/s3.json:ro
 
   kafka:
     image: apache/kafka:4.1.1
-    container_name: voxora_kafka
+    container_name: voxora_copy_kafka
     ports:
-      - "9092:9092"
+      - "9094:9092"
     environment:
       KAFKA_NODE_ID: 1
       KAFKA_PROCESS_ROLES: broker,controller
       KAFKA_LISTENERS: PLAINTEXT://0.0.0.0:9092,CONTROLLER://0.0.0.0:9093
-      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://localhost:9092
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://localhost:9094
       KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
       KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT
       KAFKA_CONTROLLER_QUORUM_VOTERS: 1@localhost:9093
