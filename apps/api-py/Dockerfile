@@ -6,10 +6,9 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 
 WORKDIR /app
 
-COPY pyproject.toml ./
-RUN pip install --upgrade pip && pip install .
-
+COPY pyproject.toml README.md ./
 COPY app ./app
+RUN pip install --upgrade pip && pip install .
 
 RUN useradd --create-home --shell /bin/bash appuser
 USER appuser
