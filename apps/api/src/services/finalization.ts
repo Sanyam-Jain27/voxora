@@ -173,7 +173,7 @@ async function finalizeWithLock(
 
     await client.query(
       "UPDATE rooms SET call_status = 'COMPLETED', ended_at = NOW(), transcript_r2_key = $2, " +
-        "ai_status = 'COMPLETED', ai_error_message = NULL WHERE id = $1",
+        "ai_status = 'PENDING', ai_error_message = NULL WHERE id = $1",
       [roomId, objectKey]
     );
     // ELO stays exactly as it was when people joined.
@@ -181,6 +181,11 @@ async function finalizeWithLock(
       'UPDATE room_participants SET elo_after = elo_before, left_at = COALESCE(left_at, NOW()) ' +
         'WHERE room_id = $1',
       [roomId]
+    );
+    await client.query(
+      'INSERT INTO ai_outbox (room_id, transcript_r2_key, status) VALUES ($1, $2, $3) ' +
+        'ON CONFLICT (room_id) DO NOTHING',
+      [roomId, objectKey, 'PENDING']
     );
     return true;
   });

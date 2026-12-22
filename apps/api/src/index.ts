@@ -5,6 +5,7 @@ import { ensureBucket } from './services/storage';
 import { initSocket } from './sockets';
 import { startMatchmaker } from './services/matchmaking';
 import { startExpiryWorker } from './services/roomExpiry';
+import { startOutboxRelay } from './services/outboxRelay';
 
 async function main() {
   await ensureBucket();
@@ -12,6 +13,7 @@ async function main() {
   initSocket(server);
   startMatchmaker();
   startExpiryWorker();
+  startOutboxRelay();
   server.listen(env.port, () => {
     console.log('Voxora API listening on port ' + env.port);
   });

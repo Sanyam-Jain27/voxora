@@ -4,6 +4,7 @@ import { env } from './config/env';
 import authRoutes from './routes/auth';
 import topicRoutes from './routes/topics';
 import roomRoutes from './routes/rooms';
+import { roomReportRoutes, meRoutes } from './routes/reports';
 import matchmakingRoutes from './routes/matchmaking';
 
 export const app = express();
@@ -19,7 +20,9 @@ app.get('/health', (_req: Request, res: Response) => {
 app.use('/api/auth', authRoutes);
 app.use('/api/topics', topicRoutes);
 app.use('/api/rooms/match', matchmakingRoutes);
+app.use('/api/rooms', roomReportRoutes);
 app.use('/api/rooms', roomRoutes);
+app.use('/api/me', meRoutes);
 
 app.use((_req: Request, res: Response) => {
   res.status(404).json({ error: 'Not found' });
